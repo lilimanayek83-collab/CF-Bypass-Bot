@@ -1,0 +1,59 @@
+API_ID=12345
+API_HASH=your_api_hash
+BOT_TOKEN=123456:ABC...
+
+# comma separated user ids allowed to use the bot (empty = everyone)
+AUTH_USERS=
+
+# admin pipeline (/add_task, tasks, userbot, bulk links, main channel): comma separated admin user ids
+ADMIN_IDS=
+# MongoDB (Atlas) connection string, the pipeline needs it
+MONGO_URI=
+MONGO_DB=AnimePipeline
+# seconds to rest between episodes
+PIPELINE_DELAY=8
+
+# site account (the site needs a login before downloads)
+SITE_USER=your_username
+SITE_PASS=your_password
+# optional CSS selectors if auto-detection fails
+LOGIN_ICON_SELECTOR=
+LOGIN_SUBMIT_SELECTOR=
+
+DOWNLOAD_DIR=downloads
+# optional: http://user:pass@host:port
+PROXY=
+# keep false on servers, run with xvfb-run instead (headless gets flagged by Cloudflare)
+HEADLESS=false
+
+# optional CSS selectors if auto-detection fails
+DOWNLOAD_BTN_SELECTOR=a.dt-dl-open
+DOWNLOAD_LINK_SELECTOR=
+
+TURNSTILE_TIMEOUT=60
+MAX_RETRY=0
+
+# ---- main channel (daily rotation)
+# false = the main channel runs inside the main bot: just  python3 bot.py
+# true  = run it as a SEPARATE bot:  python3 bot.py  (everything else)  +  python3 main.py  (main channel bot)
+MAIN_SEPARATE=false
+# token of the second bot (made in BotFather). Only needed when MAIN_SEPARATE=true
+MAIN_BOT_TOKEN=
+MAIN_TZ=Asia/Kolkata
+# seconds between two main posts
+MAIN_POST_GAP=60
+# thumbnail blur for the post / main channel (NudeNet)
+BLUR_ENABLED=true
+BLUR_CONF=0.25
+
+# second blur pass just before a main channel post (NudeNet + anime detector + explicit-image check)
+BLUR2_ENABLED=true
+# lower = blurs more
+BLUR2_CENSOR_CONF=0.25
+# anime detector size: n (fast) / s / m / x (most accurate)
+BLUR2_CENSOR_LEVEL=s
+BLUR2_TILES=true
+# "looks explicit" score that triggers the fallback when nothing was detected
+BLUR2_EXPLICIT=0.6
+# skip = post without the image, full = blur the whole image, none = post as it is
+BLUR2_FALLBACK=skip

@@ -1,0 +1,11 @@
+wzgram[fast]
+tgcrypto
+botasaurus
+python-dotenv
+requests
+Pillow
+motor
+dnspython
+nudenet
+dghs-imgutils
+onnxruntime

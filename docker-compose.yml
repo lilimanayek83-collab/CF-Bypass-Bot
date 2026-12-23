@@ -1,0 +1,23 @@
+x-common: &common
+  build: .
+  image: cf-bypass-bot
+  platform: linux/amd64
+  env_file: .env
+  volumes:
+    - .:/app          # keeps downloads and session files on the host
+  shm_size: "2gb"     # Chrome crashes with Docker's small default /dev/shm
+  init: true          # stops xvfb-run hanging as PID 1
+  restart: unless-stopped
+  logging:
+    options:
+      max-size: "10m"
+      max-file: "3"
+
+services:
+  bot:
+    <<: *common
+    command: xvfb-run -a python3 bot.py
+
+  main:
+    <<: *common
+    command: xvfb-run -a python3 main.py
